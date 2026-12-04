@@ -1,0 +1,18 @@
+## .NET / Visual Studio / VS Code
+bin/
+obj/
+out/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+publish/
+appsettings.*.local.json

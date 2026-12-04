@@ -1,0 +1,36 @@
+@GestaoProdutosApi_HostAddress = http://localhost:5184
+@token = cole_aqui_o_token_retornado_no_login
+
+POST {{GestaoProdutosApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@gestaoprodutos.com",
+  "senha": "Admin@123"
+}
+
+###
+
+GET {{GestaoProdutosApi_HostAddress}}/api/categorias
+Authorization: Bearer {{token}}
+
+###
+
+GET {{GestaoProdutosApi_HostAddress}}/api/produtos
+Authorization: Bearer {{token}}
+
+###
+
+POST {{GestaoProdutosApi_HostAddress}}/api/produtos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Monitor 27 UHD",
+  "descricao": "Monitor IPS 4K 60Hz.",
+  "preco": 1899.90,
+  "quantidadeEstoque": 15,
+  "categoriaId": 2
+}
+
+###

@@ -1,0 +1,29 @@
+using System.ComponentModel.DataAnnotations;
+using GestaoProdutosApi.Models.Validations;
+
+namespace GestaoProdutosApi.Models;
+
+public class Produto
+{
+    public int Id { get; set; }
+
+    [Required(ErrorMessage = "O nome do produto é obrigatório.")]
+    [StringLength(150, MinimumLength = 2, ErrorMessage = "O nome deve ter entre 2 e 150 caracteres.")]
+    public string Nome { get; set; } = string.Empty;
+
+    [StringLength(500, ErrorMessage = "A descrição deve ter no máximo 500 caracteres.")]
+    public string? Descricao { get; set; }
+
+    [PrecoMaiorQueZero]
+    public decimal Preco { get; set; }
+
+    [EstoqueNaoNegativo]
+    public int QuantidadeEstoque { get; set; }
+
+    public DateTime DataCadastro { get; set; } = DateTime.UtcNow;
+
+    [Range(1, int.MaxValue, ErrorMessage = "CategoriaId deve ser maior que zero.")]
+    public int CategoriaId { get; set; }
+
+    public Categoria? Categoria { get; set; }
+}
